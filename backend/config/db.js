@@ -1,12 +1,16 @@
-const mongoose = require("mongoose")
-const connectDB = async () => {
-  try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/contact-manager")
-    console.log("DB CONNECTED");
-  }
-  catch (err) {
-    console.log("DB ERROR", err);
-    }
-  };   
+const mongoose = require("mongoose");
 
-  module.exports = connectDB;
+const connectDB = async () => {
+  const mongoUri = process.env.MONGODB_URI;
+
+  if (!mongoUri) {
+    throw new Error(
+      "MONGODB_URI is not set. Add it to backend/.env or your deployment environment."
+    );
+  }
+
+  await mongoose.connect(mongoUri);
+  console.log("MongoDB connected");
+};
+
+module.exports = connectDB;

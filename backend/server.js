@@ -1,3 +1,5 @@
+require("dotenv").config({ path: require("path").resolve(__dirname, ".env") });
+
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
@@ -5,9 +7,6 @@ const connectDB = require("./config/db");
 const Contact = require("./Contact");
 
 const app = express();
-
-// Connect to the database
-connectDB();
 
 app.use(cors());
 
@@ -39,6 +38,15 @@ app.delete("/api/contacts/:id", async (req, res)=>{
     res.send({message: "Contact deleted successfully"});
 });
 
-app.listen(5000, ()=>{
-    console.log("Server is running on port 5000");
+const startServer = async () => {
+    await connectDB();
+    const port = process.env.PORT || 5000;
+    app.listen(port, () => {
+        console.log(`Server is running on port ${port}`);
+    });
+};
+
+startServer().catch((error) => {
+    console.error("Failed to start server:", error);
+    process.exit(1);
 });
